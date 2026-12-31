@@ -6,6 +6,35 @@
 <title>Happy New Year, my love</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
 <style>
+.music-btn {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  z-index: 1000;
+  width: 58px;
+  height: 58px;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  background: var(--rose);
+  color: var(--gold);
+  font-size: 25px;
+  cursor: pointer;
+  box-shadow: 0 4px 20px #0005;
+  transition: transform .3s;
+}
+
+.music-btn:hover {
+  transform: scale(1.1);
+}
+
+.music-btn.playing {
+  animation: musicPulse 1.5s infinite;
+}
+
+@keyframes musicPulse {
+  0%, 100% { box-shadow: 0 0 5px var(--gold); }
+  50% { box-shadow: 0 0 22px var(--pink); }
+}
 :root{--wine:#4a0d1f;--rose:#6c1a30;--cream:#f8f0e6;--gold:#f3c66b;--pink:#ff8fa3;--red:#860a2c}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
@@ -69,9 +98,37 @@ h3{color:var(--red);font-size:1.5rem;margin-bottom:8px}
   <p>I don't know everything 2027 will bring, but I know I want to share it with you.</p>
   <p class="sign">I love you. Yours, always.</p>
   <p class="sign">Nmoooot eliiik omryyy ❤️</p>
+  <audio id="backgroundMusic" loop>
+  <source src="khalik-maaya.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-btn" id="musicBtn"
+        aria-label="Play music" title="Play music">
+  ♫
+</button>
 </section>
 
 <script>
+const music = document.getElementById("backgroundMusic");
+const musicBtn = document.getElementById("musicBtn");
+
+musicBtn.addEventListener("click", async () => {
+  if (music.paused) {
+    try {
+      await music.play();
+      musicBtn.textContent = "Ⅱ";
+      musicBtn.classList.add("playing");
+      musicBtn.setAttribute("aria-label", "Pause music");
+    } catch (error) {
+      alert("Please check that your MP3 file is in the correct folder.");
+    }
+  } else {
+    music.pause();
+    musicBtn.textContent = "♫";
+    musicBtn.classList.remove("playing");
+    musicBtn.setAttribute("aria-label", "Play music");
+  }
+});
 const end = new Date(2027, 0, 1), el = document.getElementById('count');
 function tick(){
   const s = Math.floor((end - new Date()) / 1000);
